@@ -4,12 +4,11 @@ from typing import List
 import models, schemas
 from database import SessionLocal, engine
 
-# Create tables in DB
+# Create tables
 models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 
-# Dependency to get DB session
 def get_db():
     db = SessionLocal()
     try:
